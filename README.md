@@ -9,7 +9,12 @@ The one and only website with a guidelines for this type of drawing and it allow
 
 * Hold **D** to drag vanishing points
 
+* Hold **D** + **H** drag vanishing points in the horizontal line 
+
+* Hold **D** + **V** drag vanishing points in the vertical line 
+
 * Hold **Shift** while drawing to draw in straight lines
+
 
 ## How to run it (Development)
 
