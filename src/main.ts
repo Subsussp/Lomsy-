@@ -89,7 +89,6 @@ window.addEventListener('keyup',(key)=>{
   }
   if(key.code == "KeyD"){
       layer.getChildren().forEach((item)=>{
-        console.log(item)
         item.draggable(false)
       })
   }
