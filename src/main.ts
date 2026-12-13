@@ -23,7 +23,8 @@ let layer = new Konva.Layer({
 let drawingLayer = new Konva.Layer()
 let shiftClicked = false;
 let isDrawing = false;
-
+let vertical = false;
+let horizontal = false;
 
 let mouseDraw = new Konva.Line({
   id:"mouseDrawing",
@@ -51,6 +52,12 @@ window.addEventListener('keydown',(key)=>{
     isDrawing = false
     layer.getChildren().forEach((item)=>item.draggable(true))
   }
+  if(key.code == "KeyH"){
+    horizontal = true;
+  }
+  if(key.code == "KeyV"){
+    vertical = true;
+  }
 })
 window.addEventListener('keyup',(key)=>{
   if(shiftClicked){
@@ -58,6 +65,12 @@ window.addEventListener('keyup',(key)=>{
   }
   if(key.code == "KeyD"){
       layer.getChildren().forEach((item)=>item.draggable(false))
+  }
+  if(key.code == "KeyH"){
+    horizontal = false;
+  }
+  if(key.code == "KeyV"){
+    vertical = false;
   }
 })
 stage.on('mousemove',()=>{

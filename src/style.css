@@ -57,6 +57,7 @@ nav li.active{
 nav li.comment{
   background-color: #6D8A96;
 }
+
 canvas:first-of-type{
   transition: opacity 400ms ease;
 }
