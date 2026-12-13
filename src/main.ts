@@ -25,7 +25,8 @@ let shiftClicked = false;
 let isDrawing = false;
 let vertical = false;
 let horizontal = false;
-
+let initialX;
+let initialY;
 let mouseDraw = new Konva.Line({
   id:"mouseDrawing",
   stroke: "black",
@@ -44,13 +45,17 @@ stage.on("mousedown",()=>{
   mouseDraw.points([pos.x,pos.y])
   drawingLayer.add(mouseDraw)
 })
+
 window.addEventListener('keydown',(key)=>{
   if(key.shiftKey){
     shiftClicked = true
   }
   if(key.code == "KeyD"){
     isDrawing = false
-    layer.getChildren().forEach((item)=>item.draggable(true))
+
+    layer.getChildren().forEach((item)=>{
+      item.draggable(true)
+    })
   }
   if(key.code == "KeyH"){
     horizontal = true;
@@ -64,7 +69,10 @@ window.addEventListener('keyup',(key)=>{
     shiftClicked = false
   }
   if(key.code == "KeyD"){
-      layer.getChildren().forEach((item)=>item.draggable(false))
+      layer.getChildren().forEach((item)=>{
+        console.log(item)
+        item.draggable(false)
+      })
   }
   if(key.code == "KeyH"){
     horizontal = false;
@@ -73,13 +81,23 @@ window.addEventListener('keyup',(key)=>{
     vertical = false;
   }
 })
-stage.on('mousemove',()=>{
+stage.on('mousemove',(e)=>{
+  layer.getChildren().forEach((item)=>{
+    if(item.draggable()){
+      console.log('yes');
+      let sX = horizontal ? item.x() : null;
+      let sY = vertical ? item.y() : null;
+      item.dragBoundFunc((pos)=>({
+        x: sY ?? pos.x,
+        y: sX ?? pos.y
+      }))
+    }
+})
   if(!isDrawing)return
   const pos = stage.getPointerPosition()
   if(!pos)return
   if(shiftClicked){
     mouseDraw.points([mouseDownPos!.x,mouseDownPos!.y,pos.x,pos.y])
-
   }else{
     mouseDraw.points([...mouseDraw.points(), pos.x, pos.y])
   }
