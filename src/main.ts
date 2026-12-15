@@ -160,14 +160,23 @@ if(mode){
 }
 btns.forEach((btn)=>{
   btn.addEventListener('click',()=>{
-    if(btn.classList.contains('active') && !btn.classList.contains("comment")){
-      btn.classList.add("comment")
-      animate(layer.getCanvas(), {opacity:0})
+    if(btn.id == 'save'){
+      drawingLayer.toDataURL({"callback":(data)=>{
+        let link = document.createElement('a')
+        link.download = 'screenshot.png'
+        link.href = data
+        link.click()
+    }})
     }else{
-      btns.forEach((btn)=>{btn.classList.remove('active');btn.classList.remove('comment');})
-      btn.classList.toggle('active')
-      window.localStorage.setItem('mode',btn.id)
-      drawActiveMode(btn.id)
+      if(btn.classList.contains('active') && !btn.classList.contains("comment")){
+        btn.classList.add("comment")
+        animate(layer.getCanvas(), {opacity:0})
+      }else{
+        btns.forEach((btn)=>{btn.classList.remove('active');btn.classList.remove('comment');})
+        btn.classList.toggle('active')
+        window.localStorage.setItem('mode',btn.id)
+        drawActiveMode(btn.id)
+      }
     }
 
   })
@@ -185,28 +194,29 @@ function findActiveMode(btns: any[] | NodeListOf<HTMLLIElement>){
   }
   return undefined
 }
-
 function drawActiveMode(id:string){
   layer.destroyChildren()
+  
   if(id === 'vp1'){
     create_add_vanshing_point_shape(layer,0,0,'red')
   }
   if(id === 'vp2'){
-    create_add_vanshing_point_shape(layer,-polyX,0,'red')
-    create_add_vanshing_point_shape(layer,polyX,0,'blue')
+    create_add_vanshing_point_shape(layer,-polyX + 20,0,'red')
+    create_add_vanshing_point_shape(layer,polyX - 20,0,'blue')
     
   }
   if(id === 'vp3'){
-    create_add_vanshing_point_shape(layer,-polyX,-polyY * 2 / 3,'blue')
-    create_add_vanshing_point_shape(layer,polyX,-polyY * 2 / 3,'red')
-    create_add_vanshing_point_shape(layer,0,polyY,'red')
+    create_add_vanshing_point_shape(layer,-polyX + 20,-polyY * 2 / 3,'blue')
+    create_add_vanshing_point_shape(layer,polyX - 20,-polyY * 2 / 3,'red')
+    create_add_vanshing_point_shape(layer,0,polyY - 20,'red')
   }
   if(id === 'vp4'){
-    create_add_vanshing_point_shape(layer,-polyX,0,'blue')
-    create_add_vanshing_point_shape(layer,0,-polyY,'grey')
-    create_add_vanshing_point_shape(layer,polyX,0,'red')
-    create_add_vanshing_point_shape(layer,0,polyY,'black')
+    create_add_vanshing_point_shape(layer,-polyX+ 20,0,'blue')
+    create_add_vanshing_point_shape(layer,0,-polyY + 20,'grey')
+    create_add_vanshing_point_shape(layer,polyX- 20,0,'red')
+    create_add_vanshing_point_shape(layer,0,polyY - 20,'black')
   }
+
 }
 function create_add_vanshing_point_shape(layer:Konva.Layer,xOffset:number,yOffset:number,color:string){
   let group = new Konva.Group({
