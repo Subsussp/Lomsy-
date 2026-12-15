@@ -38,6 +38,7 @@ let mouseDraw = new Konva.Line({
 })
 let mouseDownPos;
 // mouse drawing logic 
+
 stage.on("mousedown",()=>{
   isDrawing = true
   let pos = stage.getPointerPosition()
@@ -123,18 +124,42 @@ stage.on('mousemove',(e)=>{
     mouseDraw.points([mouseDownPos!.x,mouseDownPos!.y,pos.x,pos.y])
   }else{
     if(square){
-      let initial = [[...mouseDraw.points()][0],[...mouseDraw.points()][1]]
-      let xs = []
-      let ys = []
-      for (let posX = 0; posX < pos.x; ) {
-        xs.push(posX);
-        posX += pos.x/64
+
+      let points: Array<number> = []
+
+      let width = pos.x - mouseDownPos!.x
+      let height = pos.y - mouseDownPos!.y
+      let steps = 64
+      //top
+      for (let i = 0; i <= steps; i++) {
+        let t = i / steps
+        points.push(mouseDownPos!.x + width * t,mouseDownPos!.y);
       }
-      for (let posY = 0; posY < pos.y; ) {
-        ys.push(posY);
-        posY += pos.y/64
+      // right
+      for (let i = 0; i <= steps; i++) {
+        let t = i / steps
+        points.push(mouseDownPos!.x + width,mouseDownPos!.y + t *height);
       }
-      mouseDraw.points([...initial, ...xs, ...ys])
+     // bottom
+      for (let i = 0; i <= steps; i++) {
+        let t = i / steps
+        points.push(mouseDownPos!.x + width - width * t,mouseDownPos!.y+height);
+      }
+      // left
+      for (let i = 0; i <= steps; i++) {
+        let t = i / steps
+        points.push(mouseDownPos!.x,mouseDownPos!.y + height - t * height);
+      }
+      
+      
+      // // fixed starting x and y down 
+      // for (let posY = 0; posY < (pos.y - mouseDownPos!.y); posY++) {
+      //   points.push(mouseDownPos!.x);
+      //   points.push(posY + mouseDownPos!.y);
+      //   posY += (pos.y - mouseDownPos!.y)/64
+      // }
+
+      mouseDraw.points([mouseDownPos!.x,mouseDownPos!.y, ...points])
     }else{
       mouseDraw.points([...mouseDraw.points(), pos.x, pos.y])
     }
