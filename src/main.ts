@@ -25,6 +25,7 @@ let shiftClicked = false;
 let isDrawing = false;
 let vertical = false;
 let horizontal = false;
+let square: boolean = false;
 let initialX: number;
 let initialY: number;
 let mouseDraw = new Konva.Line({
@@ -82,6 +83,9 @@ window.addEventListener('keydown',(key)=>{
     }))
 })
   }
+  if(key.code == 'KeyS'){
+    square = true
+  }
 })
 window.addEventListener('keyup',(key)=>{
   if(shiftClicked){
@@ -118,7 +122,22 @@ stage.on('mousemove',(e)=>{
   if(shiftClicked){
     mouseDraw.points([mouseDownPos!.x,mouseDownPos!.y,pos.x,pos.y])
   }else{
-    mouseDraw.points([...mouseDraw.points(), pos.x, pos.y])
+    if(square){
+      let initial = [[...mouseDraw.points()][0],[...mouseDraw.points()][1]]
+      let xs = []
+      let ys = []
+      for (let posX = 0; posX < pos.x; ) {
+        xs.push(posX);
+        posX += pos.x/64
+      }
+      for (let posY = 0; posY < pos.y; ) {
+        ys.push(posY);
+        posY += pos.y/64
+      }
+      mouseDraw.points([...initial, ...xs, ...ys])
+    }else{
+      mouseDraw.points([...mouseDraw.points(), pos.x, pos.y])
+    }
   }
   drawingLayer.batchDraw()
 })
@@ -182,7 +201,6 @@ btns.forEach((btn)=>{
   })
 })
 
-// shapes logic i guess? 
 let activeMode = findActiveMode(btns)
 drawActiveMode(activeMode)
 
