@@ -15,6 +15,7 @@ The one and only website with a guidelines for this type of drawing and it allow
 
 * Hold **Shift** while drawing to draw in straight lines
 
+* Hold **S** while drawing to draw a rectangle
 
 ## How to run it (Development)
 
